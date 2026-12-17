@@ -1,12 +1,38 @@
-<div class="workbook-shell" aria-label="eeFunction Excel 사용 예시">
-  <div class="workbook-toolbar"><span></span><span></span><span></span><div class="formula-bar"><b>fx</b><code>=ee.STEAM_H_PT(B4, B5)</code></div></div>
-  <div class="worksheet">
-    <div class="sheet-head"></div><div class="sheet-head">A</div><div class="sheet-head">B</div><div class="sheet-head">C</div><div class="sheet-head">D</div>
-    <div class="sheet-head">1</div><div class="cell title-cell wide">Steam property calculation</div>
-    <div class="sheet-head">2</div><div class="cell muted">Input</div><div class="cell muted">Value</div><div class="cell muted">Unit</div><div class="cell muted">Status</div>
-    <div class="sheet-head">3</div><div class="cell">Pressure</div><div class="cell input">10</div><div class="cell">bar(a)</div><div class="cell valid">Valid</div>
-    <div class="sheet-head">4</div><div class="cell">Temperature</div><div class="cell input">220</div><div class="cell">°C</div><div class="cell valid">Valid</div>
-    <div class="sheet-head">5</div><div class="cell result">Enthalpy</div><div class="cell result value">2,875.4</div><div class="cell result">kJ/kg</div><div class="cell verified">Verified</div>
+---
+import {reference} from '../data/site';
+const samples = [
+  {name:'증기', topic:'Steam · 비엔탈피', formula:'=ee.STEAMH_PT(2, 150)', inputs:[['절대압력','2 bar(a)'],['온도','150 °C']], link:'#steam-water---if97-steam-table'},
+  {name:'습공기', topic:'Humid air · 밀도', formula:'=ee.HUMIDAIR_RHO_TDRY_RH_P(35, 0.6, 1.013)', inputs:[['건구온도','35 °C'],['상대습도','60%'],['절대압력','1.013 bar(a)']], link:'#humid-air---ashrae'},
+];
+---
+<figure class="sheet">
+  <div class="switch" role="group" aria-label="함수 예시">
+    {samples.map(({name},i)=><button type="button" aria-pressed={i===0} aria-controls={'sample-'+i}>{name}</button>)}
   </div>
-  <div class="function-popover"><strong>ee.STEAM_H_PT</strong><p>Returns specific enthalpy from pressure and temperature.</p><div><code>pressure</code><code>temperature</code><code>unit</code></div></div>
-</div>
+  <div aria-live="polite">
+    {samples.map(({topic,formula,inputs,link},i)=><div class="sample" id={'sample-'+i} hidden={i!==0}>
+      <div class="fx"><i>fx</i><code>{formula}</code></div>
+      <h2>{topic}</h2>
+      {inputs.map(([label,value])=><div class="sample-argument"><span>{label}</span><code>{value}</code></div>)}
+      <a href={reference+link}>인수와 단위 확인 ↗</a>
+    </div>)}
+  </div>
+  <figcaption>Free 함수 입력 예시입니다. 여기서는 계산을 실행하지 않습니다.</figcaption>
+</figure>
+<script>
+  document.querySelectorAll('.sheet').forEach(sheet=>{
+    const buttons=sheet.querySelectorAll('button');
+    const panels=sheet.querySelectorAll<HTMLElement>('.sample');
+    buttons.forEach((button,index)=>button.addEventListener('click',()=>{
+      buttons.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===index)));
+      panels.forEach((el,i)=>el.hidden=i!==index);
+    }));
+  });
+</script>
+<style>
+.sheet{margin:0;min-width:0;background:#0c1513;border:1px solid #86efc633;border-radius:18px;overflow:hidden;box-shadow:0 30px 90px #0005}
+.switch{display:flex;gap:8px;padding:14px 20px;background:#103027}
+button{font:inherit;font-size:14px;background:transparent;color:#def8ed;border:0;border-radius:30px;padding:9px 19px;cursor:pointer}button[aria-pressed=true]{background:#a5f3d6;color:#061b15}
+.sample{padding:24px;min-height:293px}.fx,.sample-argument{display:flex;align-items:center;gap:16px}.fx{font-size:15px;color:#94f4cf;overflow-wrap:anywhere;min-height:50px}.fx code{min-width:0}.fx i{font:italic 22px Georgia}
+h2{font-size:18px;margin:15px 0}.sample-argument{padding:8px 0;border-top:1px solid #ffffff20;justify-content:space-between;font-size:14px;color:#cfdbd6}a{display:inline-block;color:#80edc4;margin-top:18px;font-size:14px}figcaption{padding:0 24px 20px;color:#acbbb5;font-size:13px}
+</style>

@@ -1,13 +1,9 @@
 ---
-import { site } from '../data/site';
-const year = new Date().getFullYear();
+import { company,install,reference } from '../data/site';
 ---
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div><a class="footer-brand" href="/">eeFunction</a><p>Excel 기반 엔지니어링 계산을 더 빠르고 검토 가능하게 만드는 BRBRSoft의 전문 계산 도구입니다.</p></div>
-    <div><strong>Product</strong><a href="/pro">eeFunction Pro</a><a href="/examples">Examples</a><a href="/pricing">Pricing</a></div>
-    <div><strong>Resources</strong><a href={site.docsUrl}>Documentation</a><a href={site.tutorialRepositoryUrl}>Tutorials</a><a href={site.githubUrl}>GitHub</a></div>
-    <div><strong>Trust</strong><a href="/security">Security</a><a href="/security#data-handling">Data handling</a><a href={site.githubUrl + '/blob/main/SUPPORT.md'}>Support</a></div>
-  </div>
-  <div class="container footer-bottom"><span>© {year} BRBRSoft. All rights reserved.</span><span>eeFunction Pro is currently in development.</span></div>
-</footer>
+<footer class="ee-end"><div class="container">
+  <a href={company}>brbrsoft ↗</a><a href={install}>설치</a><a href={reference}>함수 참조</a>
+  <a href="/security">보안</a><a href="/support">고객지원</a><a href="/legal">이용 조건 및 라이선스</a>
+  <a href={company+'/privacy-policy'}>회사 개인정보 처리방침</a><a href={company+'/terms-and-conditions'}>회사 이용약관</a>
+</div></footer>
+<style>.ee-end{background:#050706;color:#c3cec8;font-size:14px}.ee-end div{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;padding-block:42px}a:hover{color:#65edba}</style>

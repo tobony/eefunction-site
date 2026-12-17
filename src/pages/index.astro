@@ -1,13 +1,41 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FunctionDemo from '../components/FunctionDemo.astro';
-import { engineeringExamples } from '../data/examples';
-import { site } from '../data/site';
+import {install,reference} from '../data/site';
+const examples = [
+  ['steam','Free · Steam','증기 배관의 압력 손실','압력과 온도에서 시작해 유량과 배관 조건까지 살펴보세요.'],
+  ['air','Free · Humid air','공조 설비의 결로 위험','이슬점과 표면 온도를 비교하는 방법을 알아보세요.'],
+  ['refrigerant','Pro · 개발 중','냉매 엔탈피 비교','R134a의 상태별 입력값과 단위를 미리 확인하세요.'],
+];
 ---
-<BaseLayout title="Engineering calculations, directly in Excel">
-  <section class="hero section-dark"><div class="container hero-grid"><div><div class="eyebrow"><span></span>eeFunction Pro — In development</div><h1>Engineering calculations,<br /><em>directly in Excel.</em></h1><p class="hero-lead">전문 물성 계산 함수와 검토 가능한 엔지니어링 예제를 Excel 워크시트 안에서 사용하세요. 계산 과정은 더 짧게, 결과의 근거는 더 명확하게 만듭니다.</p><div class="hero-actions"><a class="button button-primary" href="/pro">eeFunction Pro 살펴보기</a><a class="button button-ghost" href="/examples">예제 미리보기</a></div><div class="hero-notes"><span>Excel Custom Functions</span><span>Engineering references</span><span>Public examples</span></div></div><FunctionDemo /></div></section>
-  <section class="signal-bar"><div class="container signal-grid"><div><small>Designed for</small><strong>Engineering teams</strong></div><div><small>Works inside</small><strong>Microsoft Excel</strong></div><div><small>Built around</small><strong>Traceable calculations</strong></div><div><small>Published by</small><strong>BRBRSoft</strong></div></div></section>
-  <section class="section container"><div class="split-heading"><div><div class="eyebrow dark"><span></span>Why eeFunction</div><h2>계산 함수가 아니라<br />업무 흐름을 개선합니다.</h2></div><p>엔지니어링 계산의 문제는 공식 자체보다 입력 조건, 단위, 반복 작업, 결과를 다시 검토하는 과정에서 발생합니다. eeFunction은 이 전체 흐름을 Excel 안에서 연결하는 것을 목표로 합니다.</p></div><div class="capability-grid"><article><b>01</b><small>Calculate in context</small><h3>Excel을 벗어나지 않는 계산</h3><p>별도의 계산 프로그램과 복사·붙여넣기 없이 워크시트에서 물성 함수를 직접 호출합니다.</p></article><article><b>02</b><small>Review with evidence</small><h3>근거를 확인할 수 있는 결과</h3><p>함수별 적용 범위, 단위, 참고 모델과 검증 정보를 계산 결과와 함께 확인하도록 설계합니다.</p></article><article><b>03</b><small>Reuse proven work</small><h3>검증된 예제를 다시 사용</h3><p>공식 Excel 예제와 커뮤니티 워크북을 바탕으로 반복 계산의 시작점을 표준화합니다.</p></article></div></section>
-  <section class="section section-tint"><div class="container"><div class="center-heading"><div class="eyebrow dark"><span></span>Example library</div><h2>워크북으로 확인하는 실제 계산</h2><p>입력 조건·가정·참고 모델·제한사항을 함께 제공하는 검토 가능한 계산 자료로 운영할 예정입니다.</p></div><div class="example-grid">{engineeringExamples.map((example) => <article class="example-card"><div class="example-top"><span>{example.category}</span><span class:list={['badge', example.edition.toLowerCase()]}>{example.edition}</span></div><div class="chart-art"></div><small>{example.title}</small><h3>{example.titleKo}</h3><p>{example.description}</p><div class="function-list">{example.functions.slice(0,2).map((name) => <code>{name}</code>)}</div><div class="meta"><span>{example.difficulty}</span><span>{example.status === 'official-preview' ? 'Official preview' : 'Planned'}</span></div></article>)}</div><div class="section-cta"><a class="button button-dark" href="/examples">예제 라이브러리 구조 보기</a><a class="text-arrow" href={site.examplesRepositoryUrl}>GitHub 저장소 계획 ↗</a></div></div></section>
-  <section class="section container"><div class="trust-panel"><div><div class="eyebrow"><span></span>Trust by design</div><h2>상용 엔지니어링 도구에 필요한 정보를 공개합니다.</h2></div><div class="trust-list"><div><b>01</b><strong>Function range</strong><p>함수 적용 범위와 단위 명시</p></div><div><b>02</b><strong>Reference model</strong><p>계산 모델과 참고 자료 연결</p></div><div><b>03</b><strong>Platform matrix</strong><p>Excel 환경별 지원 여부 구분</p></div><div><b>04</b><strong>Data handling</strong><p>워크북 데이터 처리 방식 설명</p></div></div><a class="button button-light" href="/security">Security & Trust 확인</a></div></section>
+<BaseLayout>
+  <section class="opening"><div class="container duo">
+    <div><small>eeFunction for Excel</small>
+      <h1 lang="en">Engineering calculations,<br/><em>directly in Excel.</em></h1>
+      <p>증기와 물, 습공기 물성을 Excel에서 계산하세요. 입력 조건과 단위, 수식을 같은 시트에서 검토할 수 있습니다.</p>
+      <div class="actions"><a class="primary" href={install}>Free 설치 안내 →</a><a href="/pro">Pro 살펴보기 →</a></div>
+      <a class="quiet" href="#compare">Free와 Pro 비교 ↓</a>
+    </div>
+    <FunctionDemo />
+  </div></section>
+  <section class="container band" id="compare"><small>Why eeFunction</small>
+    <h2>익숙한 수식으로 시작하세요.</h2>
+    <div class="pair">
+      <article id="free"><h3>Free <code>ee.</code></h3><p>워크시트에서 셀을 참조해 물성을 계산합니다. 조건을 바꿀 때마다 별도의 프로그램에서 값을 복사할 필요가 없습니다.</p><a href="/free">Free 사용 방법 →</a></article>
+      <article><h3>Pro <code>EEPRO.</code></h3><p>냉매 계산을 위한 별도 구독형 추가 팩을 개발하고 있습니다. 아직 판매 전이며 기존 Free 수식은 그대로 사용할 수 있습니다.</p><a href="/pro">Pro 개발 현황 →</a></article>
+    </div><a class="quiet" href="/pricing">기능과 구독 조건 비교 →</a>
+  </section>
+  <section class="library"><div class="container band"><small>Example library</small><h2>계산을 어디서 시작할까요?</h2>
+    <div class="cases">{examples.map(([id,tag,name,desc])=><a href={'/examples#'+id}><small>{tag}</small><h3>{name}</h3><p>{desc}</p><span>구성 예시 보기 →</span></a>)}</div>
+  </div></section>
+  <section class="container band duo"><div><small>Trust by design</small><h2>결과를 쓰기 전에<br/>근거를 확인하세요.</h2><p>함수별 입력 단위와 적용 범위를 확인하고, 설계에 사용하기 전에는 독립적인 자료로 결과를 검토하세요.</p></div>
+    <div class="refs"><a href={reference}>함수와 계산 기준 ↗</a><a href="/security">데이터 처리와 Excel 권한 →</a><a href="/support#engineering">공학 계산 검토 안내 →</a></div>
+  </section>
 </BaseLayout>
+<style>
+section{color:#f6f8f7;word-break:keep-all}.opening{background:radial-gradient(ellipse at 80% 20%,#10352b,transparent 60%),#050706;padding:clamp(62px,9vw,138px) 0}
+.duo,.pair,.cases{display:grid;gap:clamp(32px,5vw,78px);grid-template-columns:repeat(2,minmax(0,1fr))}.duo{align-items:center}
+small,em,a,code{color:#79ebbf}small{font-size:14px;font-weight:500}h1,h2,h3{line-height:1.15;letter-spacing:-.045em;margin:20px 0}h1{font-size:clamp(34px,4.55vw,70px);overflow-wrap:anywhere}em{font-style:normal}h2{font-size:clamp(28px,3.3vw,46px);line-height:1.3}h3{font-size:24px}code{font-size:16px;margin-left:12px}p{color:#c3cdc8;line-height:1.85;max-width:490px}.opening p{font-size:18px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:32px 0 0}.actions a{padding:13px 19px;border-radius:7px;border:1px solid #ffffff40;color:white}.actions .primary{background:white;color:#080909;font-weight:600}.quiet{display:inline-block;margin-top:24px;font-size:14px}a:hover{text-decoration:underline;text-underline-offset:5px}
+.band{padding-block:clamp(60px,7vw,104px)}.pair,.cases{margin-top:42px}article,.refs a{border-top:1px solid #fff3;padding-top:10px}.refs a{display:block;padding-block:20px}.library{background:#eef4f1;color:#081910}.cases{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.cases a{display:flex;flex-direction:column;background:white;border-radius:16px;padding:clamp(20px,2vw,32px);color:#0a251d}.cases a:hover{box-shadow:0 8px 32px #11332213;text-decoration:none}.cases h3{margin-bottom:0;font-size:22px}.cases p{color:#465850;margin-bottom:28px}.cases span,.library small{color:#066243}.cases span{margin-top:auto}.cases a:hover span{text-decoration:underline}
+@media(max-width:900px){.duo,.cases{grid-template-columns:1fr}.opening h1{font-size:clamp(33px,8vw,56px)}}@media(max-width:620px){.pair{grid-template-columns:1fr}.actions a{font-size:14px;padding:12px}}
+</style>

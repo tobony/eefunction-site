@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { install, reference } from '../data/site';
+---
+<BaseLayout title="고객지원" description="eeFunction 설치, 함수, 사용권 문의 방법과 계산 결과 검토 기준을 확인하세요.">
+  <section class="ee-intro"><div class="container">
+    <small>eeFunction　/　Support</small><h1>고객지원</h1>
+    <p>설치, 함수 사용 또는 라이선스에 관해 문의하세요.</p>
+    <a class="start" href="mailto:dev@brbrsoft.com">dev@brbrsoft.com</a>
+    <div class="ee-copy">
+      <h2 id="support">문의할 때 알려주세요</h2>
+      <p>제품명과 버전, 운영체제, Excel 버전을 적어 주세요. 오류가 발생했다면 오류 문구와 재현 순서, 임의의 값과 단위를 사용한 예시를 함께 보내주세요.</p>
+      <p>원본 워크북, 고객 정보, 비밀번호, 인증 코드나 결제 정보는 보내지 마세요.</p>
+      <a href={install}>설치 가이드 ↗</a>
+      <h2 id="engineering">공학 계산 결과 검토</h2>
+      <p>사이트의 워크시트 예시는 입력 방법을 보여주며 실제 계산 결과를 검증하지 않습니다.</p>
+      <p>유체와 상 상태, 압력 기준, 입력 단위 및 유효 범위를 확인하세요. 설계나 운전에 적용하기 전에 독립된 기준 자료와 대조하고 해당 분야 전문가의 검토를 받으세요.</p>
+      <a href={reference}>함수별 계산 기준 ↗</a>
+    </div>
+  </div></section>
+</BaseLayout>

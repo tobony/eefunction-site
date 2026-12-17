@@ -1,14 +1,14 @@
 ---
-import { navigation, site } from '../data/site';
-const currentPath = Astro.url.pathname;
+import {company,navigation} from '../data/site';
 ---
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="/" aria-label="eeFunction 홈">
-      <span class="brand-mark">ee</span>
-      <span><strong>{site.name}</strong><small>by {site.company}</small></span>
-    </a>
-    <nav aria-label="주요 메뉴"><ul>{navigation.map((item) => <li><a class:list={[{ active: currentPath === item.href }]} href={item.href}>{item.label}</a></li>)}</ul></nav>
-    <div class="header-actions"><a class="docs-link" href={site.docsUrl}>Docs</a><a class="button button-primary button-small" href="/pro">Pro 살펴보기</a></div>
-  </div>
-</header>
+<header class="ee-bar"><div class="container">
+  <div class="identity"><a href={company+'/#products'} aria-label="brbrsoft 제품 목록">brbrsoft</a><span>/</span><a href="/">eeFunction</a></div>
+  <nav aria-label="제품 메뉴">{navigation.map(({href,label}) => <a href={href} aria-current={Astro.url.pathname===href?'page':undefined}>{label}</a>)}</nav>
+</div></header>
+<style>
+.ee-bar{background:#030504f5;color:white;border-bottom:1px solid #ffffff20;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
+.ee-bar div,nav{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,28px);flex-wrap:wrap}
+.ee-bar .identity{font-weight:700;letter-spacing:-.03em;gap:12px}.identity span{color:#72847c;font-weight:400}.identity a:last-child{color:#a7efd4}
+.ee-bar>.container{padding-block:14px;min-height:56px}nav a{font-size:14px;color:#ced6d3}a:hover,[aria-current]{color:#65edba}
+@media(max-width:620px){nav{width:100%;gap:6px}nav a{font-size:13px}}
+</style>
